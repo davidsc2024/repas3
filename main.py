@@ -1,4 +1,4 @@
-from services.user_services import create_table, fill_form, select_user, get_all_users, update_user
+from services.user_services import create_table, fill_form, select_user, get_all_users, update_user, delete_user
 from fastapi import FastAPI, Form
 
 app = FastAPI()
@@ -32,4 +32,9 @@ async def get_users():
 @app.put("/user/update/{id}", response_model=dict)
 async def put_user(id: int, new_lastname: str, new_direction: str):
     result = await update_user(id, new_lastname, new_direction)
+    return result
+
+@app.delete("/user/delete/{id}", response_model=dict)
+async def del_user(id: int):
+    result = await delete_user(id)
     return result
