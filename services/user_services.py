@@ -57,3 +57,20 @@ async def get_all_users():
     cursor.close()
 
     return users_sch(users)
+
+async def update_user(id: int, new_lastname: str, new_direction: str):
+    conn = database.connection_db()
+    cursor = conn.cursor()
+    sql_update = """UPDATE users
+                    SET lastname = %s, direction = %s
+                    WHERE id = %s
+                    """
+    cursor.execute(sql_update, (new_lastname, new_direction, id))
+    conn.commit()
+
+    updated_row = cursor.rowcount
+    cursor.close()
+    # Filas afectadas ? Si hay alguna
+    if updated_row > 0:
+        return {"message":"Usuario actualizado"}
+    return None
