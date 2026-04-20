@@ -32,3 +32,24 @@ async def fill_form(name: str, lastname: str, email: str, description: str, cour
         "message": "Usuario creado con éxito",
         "email": email
     }
+
+async def select_user(id: int):
+    conn = database.connection_db()
+    cursor = conn.cursor()
+    sql_get = """SELECT name, lastname, email, course, year, direction FROM users WHERE id = %s"""
+    cursor.execute(sql_get, (id, ))
+
+    user = cursor.fetchone()
+
+    if user:
+        return {
+            "name": user[0],
+            "lastname": user[1],
+            "email": user[2],
+            "course": user[3],
+            "year": user[4],
+            "direction": user[5]
+        }
+    return {
+        "mensaje":"Usuario no encontrado"
+    }
