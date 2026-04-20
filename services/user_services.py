@@ -1,4 +1,5 @@
 from config import database
+from schema.user_schema import user_sch, users_sch
 
 def create_table():
     conn = database.connection_db()
@@ -36,20 +37,23 @@ async def fill_form(name: str, lastname: str, email: str, description: str, cour
 async def select_user(id: int):
     conn = database.connection_db()
     cursor = conn.cursor()
-    sql_get = """SELECT name, lastname, email, course, year, direction FROM users WHERE id = %s"""
+    sql_get = """SELECT name, lastname, email, description, course, year, direction, zipcode, password FROM users WHERE id = %s"""
     cursor.execute(sql_get, (id, ))
-
     user = cursor.fetchone()
+    cursor.close()
 
     if user:
-        return {
-            "name": user[0],
-            "lastname": user[1],
-            "email": user[2],
-            "course": user[3],
-            "year": user[4],
-            "direction": user[5]
-        }
+        return user_sch(user)
     return {
         "mensaje":"Usuario no encontrado"
     }
+
+
+async def get_all_users():
+    conn = database.connection_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT name, lastname, email, description, course, year, direction, zipcode, password FROM users")
+    users = cursor.fetchall()
+    cursor.close()
+
+    return users_sch(users)

@@ -1,4 +1,4 @@
-from services.user_services import create_table, fill_form, select_user
+from services.user_services import create_table, fill_form, select_user, get_all_users
 from fastapi import FastAPI, Form
 
 app = FastAPI()
@@ -22,4 +22,9 @@ async def register_form(
 @app.get("/user/{id}", response_model=dict)
 async def get_user(id: int):
     result = await select_user(id)
+    return result
+
+@app.get("/users", response_model=list)
+async def get_users():
+    result = await get_all_users()
     return result
